@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>最小ECサイト</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 森田マート独自の商品一覧ヘッダー。他画面のCSSは変更しない。 */
+        .shop-header {
+            margin: -20px -20px 20px;
+            background: #153f46;
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .shop-header *, .shop-header *::before, .shop-header *::after {
+            box-sizing: border-box;
+        }
+        .shop-header a { color: inherit; text-decoration: none; }
+        .shop-header a:hover { text-decoration: underline; }
+        .shop-header a:focus-visible, .shop-header button:focus-visible,
+        .shop-header input:focus-visible, .shop-header select:focus-visible {
+            outline: 3px solid #f5d283;
+            outline-offset: 2px;
+        }
+        .shop-header-main {
+            display: grid;
+            grid-template-columns: max-content minmax(220px, 1fr) max-content;
+            align-items: center;
+            gap: 24px;
+            padding: 15px 24px;
+        }
+        .shop-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        .shop-brand-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 2px solid #c2edd9;
+            border-radius: 12px;
+            font: 700 26px/1 Arial, sans-serif;
+            color: #c2edd9;
+        }
+        .shop-brand-text { display: flex; flex-direction: column; }
+        .shop-brand-text strong { font-size: 23px; letter-spacing: .04em; line-height: 1.15; }
+        .shop-brand-text small { font-size: 10px; color: #c2edd9; margin-top: 4px; }
+        .shop-search {
+            display: flex;
+            height: 44px;
+            border-radius: 8px;
+            background: #fff;
+            color: #26383d;
+            min-width: 0;
+        }
+        .shop-search input, .shop-search select, .shop-search button {
+            border: none;
+            font: inherit;
+            min-width: 0;
+            height: 100%;
+        }
+        .shop-search select {
+            width: 118px;
+            max-width: 32%;
+            padding: 0 8px;
+            color: #274047;
+            background: #e8efed;
+            border-radius: 8px 0 0 8px;
+            border-right: 1px solid #ccdcd6;
+        }
+        .shop-search input { flex: 1; width: 100%; background: #fff; padding: 0 12px; }
+        .shop-search button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            gap: 5px;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #c2edd9;
+            color: #153f46;
+            border-radius: 0 8px 8px 0;
+        }
+        .shop-search button:hover { background: #a6e4c5; }
+        .shop-search svg { width: 20px; height: 20px; }
+        .shop-account-links {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+        }
+        .shop-account-block { min-width: 0; max-width: 220px; }
+        .shop-account-label, .shop-header-link small {
+            display: block;
+            color: #c2edd9;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+        .shop-auth-area { display: flex; flex-wrap: wrap; gap: 8px; font-weight: bold; }
+        .shop-auth-area button {
+            border: 1px solid #70aaa3;
+            border-radius: 5px;
+            color: #fff;
+            background: transparent;
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .shop-header-link { display: flex; flex-direction: column; white-space: nowrap; }
+        .shop-cart-link { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+        .shop-cart-link svg { width: 30px; height: 30px; color: #c2edd9; }
+        .shop-header-nav {
+            background: #235b60;
+            border-top: 1px solid #397478;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            padding: 10px 24px;
+        }
+        .shop-header-nav a { white-space: nowrap; }
+        .shop-nav-current, .shop-delivery {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .shop-nav-current { font-weight: bold; color: #e6fff1 !important; }
+        .shop-nav-current svg, .shop-delivery svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .shop-delivery select {
+            background: #fff;
+            color: #153f46;
+            border: 1px solid #cee2dd;
+            border-radius: 5px;
+            padding: 4px 6px;
+            font: inherit;
+            max-width: min(250px, 60vw);
+        }
+        .shop-admin-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 14px; }
+        .shop-admin-links[hidden] { display: none; }
+        .shop-visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+        }
+        @media (max-width: 1000px) {
+            .shop-header-main {
+                grid-template-columns: minmax(0, 1fr) max-content;
+                gap: 12px 16px;
+                padding: 12px 16px;
+            }
+            .shop-search { grid-row: 2; grid-column: 1 / -1; }
+            .shop-header-nav { padding: 10px 16px; gap: 10px 16px; }
+            .shop-admin-links { margin-left: 0; }
+        }
+        @media (max-width: 600px) {
+            .shop-header-main { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .shop-search { grid-row: auto; grid-column: auto; }
+            .shop-brand-text strong { font-size: 20px; }
+            .shop-brand-mark { width: 36px; height: 36px; font-size: 22px; }
+            .shop-account-links { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+            .shop-search button { padding: 0 11px; }
+            .shop-search button span { display: none; }
+            .shop-delivery { flex-wrap: wrap; }
+            .shop-delivery select { max-width: min(200px, 60vw); }
+        }
+    </style>
+</head>
+<body>
+    <header class="shop-header">
+        <div class="shop-header-main">
+            <a class="shop-brand" href="index.html" aria-label="森田マート 商品一覧">
+                <span class="shop-brand-mark" aria-hidden="true">M</span>
+                <span class="shop-brand-text">
+                    <strong>Morita Travel</strong>
+                    <small>オンラインショップ</small>
+                </span>
+            </a>
+
+            <!-- 第26回の商品名検索・カテゴリ絞り込みをヘッダーに移動 -->
+            <form class="shop-search" id="product-search-form" role="search">
+                <label class="shop-visually-hidden" for="category-filter">カテゴリ</label>
+                <select id="category-filter" aria-label="カテゴリ">
+                    <option value="">全カテゴリ</option>
+                </select>
+                <label class="shop-visually-hidden" for="search-name">商品名検索</label>
+                <input type="search" id="search-name" placeholder="商品名で検索" autocomplete="off">
+                <button type="submit" aria-label="商品を検索">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="10.5" cy="10.5" r="6.5"/>
+                        <path d="m15.5 15.5 5 5"/>
+                    </svg>
+                    <span>検索</span>
+                </button>
+            </form>
+
+            <nav class="shop-account-links" aria-label="会員・注文メニュー">
+                <div class="shop-account-block">
+                    <span class="shop-account-label" id="account-greeting">ようこそ</span>
+                    <div id="auth-area" class="shop-auth-area" aria-live="polite"></div>
+                </div>
+                <a class="shop-header-link" href="orders.html">
+                    <small>ご購入商品</small><strong>注文履歴</strong>
+                </a>
+                <a class="shop-cart-link" href="cart.html">
+                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 4h4l3.2 13h12.4l3.2-9H7"/>
+                        <circle cx="11" cy="23" r="1.8"/>
+                        <circle cx="21" cy="23" r="1.8"/>
+                    </svg>
+                    <strong>カート</strong>
+                </a>
+            </nav>
+        </div>
+
+        <nav class="shop-header-nav" aria-label="ショッピングメニュー">
+            <a class="shop-nav-current" href="index.html" aria-current="page">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 4h14M3 10h14M3 16h14"/>
+                </svg>
+                商品一覧
+            </a>
+            <div class="shop-delivery">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 21s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12Z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+                <label for="address-select">配送先</label>
+                <select id="address-select"><option value="0">配送先未指定</option></select>
+            </div>
+            <a href="account.html">マイページ・住所録</a>
+            <a href="account.html#wishlist">ほしい物リスト</a>
+            <a href="account.html#notices">お知らせ</a>
+            <div id="admin-links" class="shop-admin-links" hidden></div>
+        </nav>
+    </header>
+
+    <!-- 商品一覧・価格順・在庫条件は従来の処理を維持 -->
+    <h1>商品一覧</h1>
+    <section class="filters" aria-label="商品絞り込み条件">
+        <label>価格順 <select id="sort-price"><option value="">標準</option><option value="asc">安い順</option><option value="desc">高い順</option></select></label>
+        <label>上限価格 <input id="max-price" type="number" min="0" placeholder="指定なし"></label>
+        <label><input type="checkbox" id="stock-only">在庫ありのみ</label>
+    </section>
+    <section><h2>最近見た商品</h2><ul id="recent-products"></ul></section>
+    <div id="message" class="message"></div>
+
+    <div id="product-list">
+        <p>商品を読み込んでいます...</p>
+    </div>
+
+    <!-- 第20回までの商品・注文処理 -->
+    <script src="extra.js"></script>
+    <script src="app.js"></script>
+
+    <!-- 第21回・第24回の顧客・管理者機能 -->
+    <script>
+        // ログイン状態を確認する
+        async function checkLogin() {
+            const area = document.getElementById("auth-area");
+            const greeting = document.getElementById("account-greeting");
+            const admin = document.getElementById("admin-links");
+            area.replaceChildren();
+            admin.replaceChildren();
+            admin.hidden = true;
+
+            try {
+                const response = await fetch("/api/me");
+
+                if (response.ok) {
+                    const user = await response.json();
+                    greeting.textContent = user.username + " さん";
+
+                    const accountLink = document.createElement("a");
+                    accountLink.href = "account.html";
+                    accountLink.textContent = "マイページ";
+                    area.appendChild(accountLink);
+
+                    if (user.is_admin) {
+                        const adminLink = document.createElement("a");
+                        adminLink.href = "admin.html";
+                        adminLink.textContent = "商品管理";
+                        admin.appendChild(adminLink);
+
+                        const shipLink = document.createElement("a");
+                        shipLink.href = "shipping.html";
+                        shipLink.textContent = "配送・返品管理";
+                        admin.appendChild(shipLink);
+                        admin.hidden = false;
+                    }
+
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = "ログアウト";
+                    button.addEventListener("click", logout);
+                    area.appendChild(button);
+                } else {
+                    greeting.textContent = "ようこそ";
+                    area.innerHTML = '<a href="register.html">会員登録</a> <a href="login.html">ログイン</a>';
+                }
+            } catch (error) {
+                greeting.textContent = "ログイン状態を確認できません";
+                area.innerHTML = '<a href="login.html">ログイン</a>';
+            }
+        }
+
+        // ログアウト処理
+        async function logout() {
+            try {
+                const response = await fetch("/api/logout", {
+                    method: "POST"
+                });
+
+                if (!response.ok) {
+                    throw new Error("ログアウト失敗");
+                }
+
+                alert("ログアウトしました");
+
+                // 商品一覧を再表示
+                location.reload();
+
+            } catch (error) {
+                alert("ログアウトできませんでした");
+            }
+        }
+
+        // 画面を開いたときにログイン状態を確認
+        checkLogin();
+
+        // 検索欄の入力中の絞り込みは従来の app.js。
+        // 検索ボタン・Enterキーでも再読込せず同じ絞り込みを実行する。
+        document.getElementById("product-search-form").addEventListener("submit", event => {
+            event.preventDefault();
+            renderProducts();
+        });
+    </script>
+
+</body>
+</html>

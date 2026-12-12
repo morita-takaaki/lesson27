@@ -1,0 +1,76 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+}
+.product-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    max-width: 400px;
+}
+.product-title {
+    font-weight: bold;
+    font-size: 1.2em;
+}
+.price {
+    color: #e47911;
+    font-weight: bold;
+}
+.order-form {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #e7f4e4;
+    color: #2e7d32;
+    border-radius: 4px;
+    display: none;
+    max-width: 400px;
+}
+.product-image {display:block;max-width:220px;max-height:180px;object-fit:contain;margin:8px auto;}
+.product-image[hidden]{display:none;}
+.admin-table{border-collapse:collapse;width:100%;} .admin-table th,.admin-table td{border:1px solid #ccc;padding:8px;}
+.admin-table img{max-width:75px;max-height:65px;} .admin-form label{display:block;margin:8px 0;}
+
+.filters{border:1px solid #ccc;padding:12px;margin:12px 0;display:flex;gap:12px;flex-wrap:wrap;}
+.filters label{display:inline-flex;align-items:center;gap:5px;}
+.order-form{flex-wrap:wrap;}
+#orders-container{overflow-x:auto;}
+#orders-container table{max-width:none!important;min-width:1000px;}
+#image-switch button,td button{margin:2px;}
+#product-description{white-space:pre-wrap;}
+#account-panel section{border-top:1px solid #ccc;margin:20px 0;}
+#receipt-data dt{font-weight:bold;}
+#receipt-data dd{margin:0 0 10px 20px;}
+@media print{.no-print{display:none!important;}}
+
+/* 商品一覧のみ：画面の横幅に収まるだけカードを横方向に並べる。
+   スマートフォンなどの狭い画面では自動で列数を減らす。 */
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+#product-list > .product-card {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: none;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+#product-list .product-image {
+    max-width: min(220px, 100%);
+}
+
+#product-list > p {
+    grid-column: 1 / -1;
+}

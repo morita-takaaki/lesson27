@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マイページ - 森田マート</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<p><a href="index.html">商品一覧</a> | <a href="orders.html">注文履歴</a> | <a href="cart.html">カート</a></p>
+<h1>マイページ</h1><p id="account-status"></p>
+<main id="account-panel" hidden>
+<section><h2>住所録</h2><p>授業用の架空の住所だけを登録してください。</p>
+<form id="address-form" class="admin-form"><input type="hidden" id="address-id">
+<label>名称 <input id="address-label" maxlength="60" required placeholder="自宅（架空）"></label>
+<label>配送先 <textarea id="address-text" maxlength="300" required></textarea></label>
+<button>保存</button><button type="button" id="clear-address">新規登録</button></form><ul id="address-list"></ul></section>
+<section><h2>ほしい物リスト</h2><ul id="wishlist"></ul></section>
+<section><h2>お知らせ（メール送信の模擬）</h2><ul id="notices"></ul></section>
+</main><script src="extra.js"></script><script src="account.js"></script></body></html>

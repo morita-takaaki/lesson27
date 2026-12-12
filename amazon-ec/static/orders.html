@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注文履歴 - 最小ECサイト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p>
+        <a href="index.html">← 商品一覧に戻る</a> | 
+        <a href="cart.html">カートを見る</a>
+    </p>
+    <h1>注文履歴</h1>
+    <p><a href="account.html">住所録・ほしい物・お知らせ</a></p>
+    <section class="filters"><label>商品名 <input id="order-search"></label><label>注文日 <input type="date" id="order-date"></label>
+    <label>配送状態 <select id="order-status"><option value="">すべて</option></select></label></section>
+    <div id="orders-container">
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%; max-width: 750px;">
+            <thead>
+                <tr>
+                    <th>注文番号</th>
+                    <th>購入日時</th>
+                    <th>商品名</th>
+                    <th>価格</th>
+                    <th>数量</th>
+                    <th>小計</th>
+                    <th>決済状態</th>
+                    <th>配送状態</th>
+                    <th>配送先</th><th>配送業者・追跡番号</th><th>決済記録金額</th><th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="order-items">
+            </tbody>
+        </table>
+    </div>
+    <script src="extra.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>
