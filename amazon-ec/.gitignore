@@ -1,4 +1,2 @@
-static/uploads/*
-!static/uploads/.gitkeep
 *.pem
 *.key
