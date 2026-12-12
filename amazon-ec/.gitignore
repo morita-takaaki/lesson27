@@ -1,4 +1,3 @@
-ec.db
 static/uploads/*
 !static/uploads/.gitkeep
 *.pem
